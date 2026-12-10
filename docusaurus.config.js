@@ -7,6 +7,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import defaultSsrTemplate from '@docusaurus/core/lib/webpack/templates/ssr.html.template.js';
 
 /**
  * 递归过滤侧边栏（文档 + 分类都支持）：
@@ -52,9 +53,12 @@ function filterSidebarByBoard(items, board, docs) {
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: '东山Π',
+  title: process.env.DOCUSAURUS_CURRENT_LOCALE === 'en' ? 'DshanPI' : '东山Π',
   tagline: 'DshanPI Linux AI Docs.',
   favicon: 'img/favicon.ico',
+  // React 18 streaming SSR can pad a buffer with NULs at a multibyte character boundary.
+  // Remove the padding before it reaches heading IDs, links, or code samples.
+  ssrTemplate: "<% it.appHtml = it.appHtml.replace(/\\u0000/g, ''); %>" + defaultSsrTemplate,
 
   // Set the production url of your site here
   url: 'https://eai.100ask.net',
@@ -80,8 +84,8 @@ const config = {
       en: {
         label: 'English',
       },
-      中文: {
-        label: 'zh-Hans',
+      'zh-Hans': {
+        label: '简体中文',
       },
     },
   },

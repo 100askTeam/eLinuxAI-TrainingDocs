@@ -1,0 +1,806 @@
+{
+  "sidebar.k230FullStackManualSidebar.category.AI 应用开发": {
+    "message": "AI application development"
+  },
+  "sidebar.calsspartoneSidebar.category.更多嘉楠模型部署实战": {
+    "message": "More Kendryte model deployment examples"
+  },
+  "sidebar.calsspartoneSidebar.category.更多嘉楠模型部署实战.link.generated-index.description": {
+    "message": "Guides and examples: More Kendryte model deployment examples."
+  },
+  "sidebar.canmvV1Sidebar.category.开发板上手指南": {
+    "message": "Board quick start"
+  },
+  "sidebar.canmvV1Sidebar.category.开发板上手指南.link.generated-index.description": {
+    "message": "Guides and examples: Board quick start."
+  },
+  "sidebar.canmvV1Sidebar.category.基础实验": {
+    "message": "Basic experiments"
+  },
+  "sidebar.canmvV1Sidebar.category.基础实验.link.generated-index.description": {
+    "message": "Guides and examples: Basic experiments."
+  },
+  "sidebar.canmvV1Sidebar.category.摄像头实验": {
+    "message": "Camera examples"
+  },
+  "sidebar.canmvV1Sidebar.category.摄像头实验.link.generated-index.description": {
+    "message": "Guides and examples: Camera examples."
+  },
+  "sidebar.canmvV1Sidebar.category.特征检测": {
+    "message": "Feature detection"
+  },
+  "sidebar.canmvV1Sidebar.category.特征检测.link.generated-index.description": {
+    "message": "Guides and examples: Feature detection."
+  },
+  "sidebar.canmvV1Sidebar.category.颜色处理": {
+    "message": "Color processing"
+  },
+  "sidebar.canmvV1Sidebar.category.颜色处理.link.generated-index.description": {
+    "message": "Guides and examples: Color processing."
+  },
+  "sidebar.canmvV1Sidebar.category.条形码处理": {
+    "message": "Barcode processing"
+  },
+  "sidebar.canmvV1Sidebar.category.条形码处理.link.generated-index.description": {
+    "message": "Guides and examples: Barcode processing."
+  },
+  "sidebar.canmvV1Sidebar.category.AI视觉实验": {
+    "message": "Computer vision examples"
+  },
+  "sidebar.canmvV1Sidebar.category.AI视觉实验.link.generated-index.description": {
+    "message": "Guides and examples: Computer vision examples."
+  },
+  "sidebar.canmvV1Sidebar.category.人体相关": {
+    "message": "Body detection and tracking"
+  },
+  "sidebar.canmvV1Sidebar.category.人体相关.link.generated-index.description": {
+    "message": "Guides and examples: Body detection and tracking."
+  },
+  "sidebar.canmvV1Sidebar.category.人脸相关": {
+    "message": "Face analysis"
+  },
+  "sidebar.canmvV1Sidebar.category.人脸相关.link.generated-index.description": {
+    "message": "Guides and examples: Face analysis."
+  },
+  "sidebar.canmvV1Sidebar.category.手部相关": {
+    "message": "Hand tracking and gestures"
+  },
+  "sidebar.canmvV1Sidebar.category.手部相关.link.generated-index.description": {
+    "message": "Guides and examples: Hand tracking and gestures."
+  },
+  "sidebar.canmvV1Sidebar.category.车牌相关": {
+    "message": "License plates"
+  },
+  "sidebar.canmvV1Sidebar.category.车牌相关.link.generated-index.description": {
+    "message": "Guides and examples: License plates."
+  },
+  "sidebar.canmvV1Sidebar.category.OCR相关": {
+    "message": "Optical character recognition"
+  },
+  "sidebar.canmvV1Sidebar.category.OCR相关.link.generated-index.description": {
+    "message": "Guides and examples: Optical character recognition."
+  },
+  "sidebar.canmvV1Sidebar.category.YOLOV8": {
+    "message": "YOLOv8"
+  },
+  "sidebar.canmvV1Sidebar.category.YOLOV8.link.generated-index.description": {
+    "message": "Guides and examples: YOLOv8."
+  },
+  "sidebar.canmvV1Sidebar.category.多媒体应用": {
+    "message": "Multimedia applications"
+  },
+  "sidebar.canmvV1Sidebar.category.多媒体应用.link.generated-index.description": {
+    "message": "Guides and examples: Multimedia applications."
+  },
+  "sidebar.canmvV1Sidebar.category.网络应用": {
+    "message": "Networking"
+  },
+  "sidebar.canmvV1Sidebar.category.网络应用.link.generated-index.description": {
+    "message": "Guides and examples: Networking."
+  },
+  "sidebar.canmvV1Sidebar.category.常见问题": {
+    "message": "Frequently asked questions"
+  },
+  "sidebar.canmvV1Sidebar.category.常见问题.link.generated-index.description": {
+    "message": "Guides and examples: Frequently asked questions."
+  },
+  "sidebar.canmvV1Sidebar.category.MicroPython参考开发指南": {
+    "message": "MicroPython development reference"
+  },
+  "sidebar.canmvV1Sidebar.category.MicroPython参考开发指南.link.generated-index.description": {
+    "message": "Guides and examples: MicroPython development reference."
+  },
+  "sidebar.canmvV1Sidebar.category.进阶-RTSmart+Linux双系统开发": {
+    "message": "Advanced: RT-Smart and Linux dual-system development"
+  },
+  "sidebar.canmvV1Sidebar.category.进阶-RTSmart+Linux双系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: RT-Smart and Linux dual-system development."
+  },
+  "sidebar.canmvV1Sidebar.category.嵌入式应用开发指南": {
+    "message": "Embedded application development"
+  },
+  "sidebar.canmvV1Sidebar.category.嵌入式应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Embedded application development."
+  },
+  "sidebar.canmvV1Sidebar.category.系统开发指南": {
+    "message": "System development"
+  },
+  "sidebar.canmvV1Sidebar.category.系统开发指南.link.generated-index.description": {
+    "message": "Guides and examples: System development."
+  },
+  "sidebar.canmvV1Sidebar.category.SDK API参考指南": {
+    "message": "SDK API reference"
+  },
+  "sidebar.canmvV1Sidebar.category.SDK API参考指南.link.generated-index.description": {
+    "message": "Guides and examples: SDK API reference."
+  },
+  "sidebar.canmvV1Sidebar.category.进阶-系统级AI应用开发指南": {
+    "message": "Advanced: System-level AI application development"
+  },
+  "sidebar.canmvV1Sidebar.category.进阶-系统级AI应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: System-level AI application development."
+  },
+  "sidebar.canmvV1Sidebar.category.进阶-Linux单系统开发": {
+    "message": "Advanced: Linux development"
+  },
+  "sidebar.canmvV1Sidebar.category.进阶-Linux单系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: Linux development."
+  },
+  "sidebar.canmvV1Sidebar.category.进阶 LPDDR3 2GB 核心板 系统开发": {
+    "message": "Advanced: LPDDR3 2GB Core Module System Development"
+  },
+  "sidebar.canmvV2Sidebar.category.开发板上手指南": {
+    "message": "Board quick start"
+  },
+  "sidebar.canmvV2Sidebar.category.开发板上手指南.link.generated-index.description": {
+    "message": "Guides and examples: Board quick start."
+  },
+  "sidebar.canmvV2Sidebar.category.基础实验": {
+    "message": "Basic experiments"
+  },
+  "sidebar.canmvV2Sidebar.category.基础实验.link.generated-index.description": {
+    "message": "Guides and examples: Basic experiments."
+  },
+  "sidebar.canmvV2Sidebar.category.摄像头实验": {
+    "message": "Camera examples"
+  },
+  "sidebar.canmvV2Sidebar.category.摄像头实验.link.generated-index.description": {
+    "message": "Guides and examples: Camera examples."
+  },
+  "sidebar.canmvV2Sidebar.category.特征检测": {
+    "message": "Feature detection"
+  },
+  "sidebar.canmvV2Sidebar.category.特征检测.link.generated-index.description": {
+    "message": "Guides and examples: Feature detection."
+  },
+  "sidebar.canmvV2Sidebar.category.颜色处理": {
+    "message": "Color processing"
+  },
+  "sidebar.canmvV2Sidebar.category.颜色处理.link.generated-index.description": {
+    "message": "Guides and examples: Color processing."
+  },
+  "sidebar.canmvV2Sidebar.category.条形码处理": {
+    "message": "Barcode processing"
+  },
+  "sidebar.canmvV2Sidebar.category.条形码处理.link.generated-index.description": {
+    "message": "Guides and examples: Barcode processing."
+  },
+  "sidebar.canmvV2Sidebar.category.AI视觉实验": {
+    "message": "Computer vision examples"
+  },
+  "sidebar.canmvV2Sidebar.category.AI视觉实验.link.generated-index.description": {
+    "message": "Guides and examples: Computer vision examples."
+  },
+  "sidebar.canmvV2Sidebar.category.人体相关": {
+    "message": "Body detection and tracking"
+  },
+  "sidebar.canmvV2Sidebar.category.人体相关.link.generated-index.description": {
+    "message": "Guides and examples: Body detection and tracking."
+  },
+  "sidebar.canmvV2Sidebar.category.人脸相关": {
+    "message": "Face analysis"
+  },
+  "sidebar.canmvV2Sidebar.category.人脸相关.link.generated-index.description": {
+    "message": "Guides and examples: Face analysis."
+  },
+  "sidebar.canmvV2Sidebar.category.手部相关": {
+    "message": "Hand tracking and gestures"
+  },
+  "sidebar.canmvV2Sidebar.category.手部相关.link.generated-index.description": {
+    "message": "Guides and examples: Hand tracking and gestures."
+  },
+  "sidebar.canmvV2Sidebar.category.车牌相关": {
+    "message": "License plates"
+  },
+  "sidebar.canmvV2Sidebar.category.车牌相关.link.generated-index.description": {
+    "message": "Guides and examples: License plates."
+  },
+  "sidebar.canmvV2Sidebar.category.OCR相关": {
+    "message": "Optical character recognition"
+  },
+  "sidebar.canmvV2Sidebar.category.OCR相关.link.generated-index.description": {
+    "message": "Guides and examples: Optical character recognition."
+  },
+  "sidebar.canmvV2Sidebar.category.YOLOV8": {
+    "message": "YOLOv8"
+  },
+  "sidebar.canmvV2Sidebar.category.YOLOV8.link.generated-index.description": {
+    "message": "Guides and examples: YOLOv8."
+  },
+  "sidebar.canmvV2Sidebar.category.多媒体应用": {
+    "message": "Multimedia applications"
+  },
+  "sidebar.canmvV2Sidebar.category.多媒体应用.link.generated-index.description": {
+    "message": "Guides and examples: Multimedia applications."
+  },
+  "sidebar.canmvV2Sidebar.category.网络应用": {
+    "message": "Networking"
+  },
+  "sidebar.canmvV2Sidebar.category.网络应用.link.generated-index.description": {
+    "message": "Guides and examples: Networking."
+  },
+  "sidebar.canmvV2Sidebar.category.常见问题": {
+    "message": "Frequently asked questions"
+  },
+  "sidebar.canmvV2Sidebar.category.常见问题.link.generated-index.description": {
+    "message": "Guides and examples: Frequently asked questions."
+  },
+  "sidebar.canmvV2Sidebar.category.MicroPython参考开发指南": {
+    "message": "MicroPython development reference"
+  },
+  "sidebar.canmvV2Sidebar.category.MicroPython参考开发指南.link.generated-index.description": {
+    "message": "Guides and examples: MicroPython development reference."
+  },
+  "sidebar.canmvV2Sidebar.category.进阶-RTSmart+Linux双系统开发": {
+    "message": "Advanced: RT-Smart and Linux dual-system development"
+  },
+  "sidebar.canmvV2Sidebar.category.进阶-RTSmart+Linux双系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: RT-Smart and Linux dual-system development."
+  },
+  "sidebar.canmvV2Sidebar.category.嵌入式应用开发指南": {
+    "message": "Embedded application development"
+  },
+  "sidebar.canmvV2Sidebar.category.嵌入式应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Embedded application development."
+  },
+  "sidebar.canmvV2Sidebar.category.系统开发指南": {
+    "message": "System development"
+  },
+  "sidebar.canmvV2Sidebar.category.系统开发指南.link.generated-index.description": {
+    "message": "Guides and examples: System development."
+  },
+  "sidebar.canmvV2Sidebar.category.SDK API参考指南": {
+    "message": "SDK API reference"
+  },
+  "sidebar.canmvV2Sidebar.category.SDK API参考指南.link.generated-index.description": {
+    "message": "Guides and examples: SDK API reference."
+  },
+  "sidebar.canmvV2Sidebar.category.进阶-系统级AI应用开发指南": {
+    "message": "Advanced: System-level AI application development"
+  },
+  "sidebar.canmvV2Sidebar.category.进阶-系统级AI应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: System-level AI application development."
+  },
+  "sidebar.canmvV2Sidebar.category.进阶-Linux单系统开发": {
+    "message": "Advanced: Linux development"
+  },
+  "sidebar.canmvV2Sidebar.category.进阶-Linux单系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: Linux development."
+  },
+  "sidebar.canmvV2Sidebar.category.进阶 LPDDR3 2GB 核心板 系统开发": {
+    "message": "Advanced: LPDDR3 2GB Core Module System Development"
+  },
+  "sidebar.canmvV3Sidebar.category.开发板上手指南": {
+    "message": "Board quick start"
+  },
+  "sidebar.canmvV3Sidebar.category.开发板上手指南.link.generated-index.description": {
+    "message": "Guides and examples: Board quick start."
+  },
+  "sidebar.canmvV3Sidebar.category.基础实验": {
+    "message": "Basic experiments"
+  },
+  "sidebar.canmvV3Sidebar.category.基础实验.link.generated-index.description": {
+    "message": "Guides and examples: Basic experiments."
+  },
+  "sidebar.canmvV3Sidebar.category.摄像头实验": {
+    "message": "Camera examples"
+  },
+  "sidebar.canmvV3Sidebar.category.摄像头实验.link.generated-index.description": {
+    "message": "Guides and examples: Camera examples."
+  },
+  "sidebar.canmvV3Sidebar.category.特征检测": {
+    "message": "Feature detection"
+  },
+  "sidebar.canmvV3Sidebar.category.特征检测.link.generated-index.description": {
+    "message": "Guides and examples: Feature detection."
+  },
+  "sidebar.canmvV3Sidebar.category.颜色处理": {
+    "message": "Color processing"
+  },
+  "sidebar.canmvV3Sidebar.category.颜色处理.link.generated-index.description": {
+    "message": "Guides and examples: Color processing."
+  },
+  "sidebar.canmvV3Sidebar.category.条形码处理": {
+    "message": "Barcode processing"
+  },
+  "sidebar.canmvV3Sidebar.category.条形码处理.link.generated-index.description": {
+    "message": "Guides and examples: Barcode processing."
+  },
+  "sidebar.canmvV3Sidebar.category.AI视觉实验": {
+    "message": "Computer vision examples"
+  },
+  "sidebar.canmvV3Sidebar.category.AI视觉实验.link.generated-index.description": {
+    "message": "Guides and examples: Computer vision examples."
+  },
+  "sidebar.canmvV3Sidebar.category.人体相关": {
+    "message": "Body detection and tracking"
+  },
+  "sidebar.canmvV3Sidebar.category.人体相关.link.generated-index.description": {
+    "message": "Guides and examples: Body detection and tracking."
+  },
+  "sidebar.canmvV3Sidebar.category.人脸相关": {
+    "message": "Face analysis"
+  },
+  "sidebar.canmvV3Sidebar.category.人脸相关.link.generated-index.description": {
+    "message": "Guides and examples: Face analysis."
+  },
+  "sidebar.canmvV3Sidebar.category.手部相关": {
+    "message": "Hand tracking and gestures"
+  },
+  "sidebar.canmvV3Sidebar.category.手部相关.link.generated-index.description": {
+    "message": "Guides and examples: Hand tracking and gestures."
+  },
+  "sidebar.canmvV3Sidebar.category.车牌相关": {
+    "message": "License plates"
+  },
+  "sidebar.canmvV3Sidebar.category.车牌相关.link.generated-index.description": {
+    "message": "Guides and examples: License plates."
+  },
+  "sidebar.canmvV3Sidebar.category.OCR相关": {
+    "message": "Optical character recognition"
+  },
+  "sidebar.canmvV3Sidebar.category.OCR相关.link.generated-index.description": {
+    "message": "Guides and examples: Optical character recognition."
+  },
+  "sidebar.canmvV3Sidebar.category.YOLOV8": {
+    "message": "YOLOv8"
+  },
+  "sidebar.canmvV3Sidebar.category.YOLOV8.link.generated-index.description": {
+    "message": "Guides and examples: YOLOv8."
+  },
+  "sidebar.canmvV3Sidebar.category.CV_Lite图像高速处理": {
+    "message": "High-speed image processing with cv_lite"
+  },
+  "sidebar.canmvV3Sidebar.category.CV_Lite图像高速处理.link.generated-index.description": {
+    "message": "Guides and examples: High-speed image processing with cv_lite."
+  },
+  "sidebar.canmvV3Sidebar.category.多媒体应用": {
+    "message": "Multimedia applications"
+  },
+  "sidebar.canmvV3Sidebar.category.多媒体应用.link.generated-index.description": {
+    "message": "Guides and examples: Multimedia applications."
+  },
+  "sidebar.canmvV3Sidebar.category.常见问题": {
+    "message": "Frequently asked questions"
+  },
+  "sidebar.canmvV3Sidebar.category.常见问题.link.generated-index.description": {
+    "message": "Guides and examples: Frequently asked questions."
+  },
+  "sidebar.canmvV3Sidebar.category.MicroPython参考开发指南": {
+    "message": "MicroPython development reference"
+  },
+  "sidebar.canmvV3Sidebar.category.MicroPython参考开发指南.link.generated-index.description": {
+    "message": "Guides and examples: MicroPython development reference."
+  },
+  "sidebar.canmvV3Sidebar.category.进阶-RTSmart+Linux双系统开发": {
+    "message": "Advanced: RT-Smart and Linux dual-system development"
+  },
+  "sidebar.canmvV3Sidebar.category.进阶-RTSmart+Linux双系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: RT-Smart and Linux dual-system development."
+  },
+  "sidebar.canmvV3Sidebar.category.嵌入式应用开发指南": {
+    "message": "Embedded application development"
+  },
+  "sidebar.canmvV3Sidebar.category.嵌入式应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Embedded application development."
+  },
+  "sidebar.canmvV3Sidebar.category.系统开发指南": {
+    "message": "System development"
+  },
+  "sidebar.canmvV3Sidebar.category.系统开发指南.link.generated-index.description": {
+    "message": "Guides and examples: System development."
+  },
+  "sidebar.canmvV3Sidebar.category.SDK API参考指南": {
+    "message": "SDK API reference"
+  },
+  "sidebar.canmvV3Sidebar.category.SDK API参考指南.link.generated-index.description": {
+    "message": "Guides and examples: SDK API reference."
+  },
+  "sidebar.canmvV3Sidebar.category.进阶-系统级AI应用开发指南": {
+    "message": "Advanced: System-level AI application development"
+  },
+  "sidebar.canmvV3Sidebar.category.进阶-系统级AI应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: System-level AI application development."
+  },
+  "sidebar.canmvV3Sidebar.category.进阶-Linux单系统开发": {
+    "message": "Advanced: Linux development"
+  },
+  "sidebar.canmvV3Sidebar.category.进阶-Linux单系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: Linux development."
+  },
+  "sidebar.canmvV3Sidebar.category.进阶 LPDDR3 2GB 核心板 系统开发": {
+    "message": "Advanced: LPDDR3 2GB Core Module System Development"
+  },
+  "sidebar.aimaixSidebar.category.开发板上手指南": {
+    "message": "Board quick start"
+  },
+  "sidebar.aimaixSidebar.category.开发板上手指南.link.generated-index.description": {
+    "message": "Guides and examples: Board quick start."
+  },
+  "sidebar.aimaixSidebar.category.基础实验": {
+    "message": "Basic experiments"
+  },
+  "sidebar.aimaixSidebar.category.基础实验.link.generated-index.description": {
+    "message": "Guides and examples: Basic experiments."
+  },
+  "sidebar.aimaixSidebar.category.摄像头实验": {
+    "message": "Camera examples"
+  },
+  "sidebar.aimaixSidebar.category.摄像头实验.link.generated-index.description": {
+    "message": "Guides and examples: Camera examples."
+  },
+  "sidebar.aimaixSidebar.category.特征检测": {
+    "message": "Feature detection"
+  },
+  "sidebar.aimaixSidebar.category.特征检测.link.generated-index.description": {
+    "message": "Guides and examples: Feature detection."
+  },
+  "sidebar.aimaixSidebar.category.颜色处理": {
+    "message": "Color processing"
+  },
+  "sidebar.aimaixSidebar.category.颜色处理.link.generated-index.description": {
+    "message": "Guides and examples: Color processing."
+  },
+  "sidebar.aimaixSidebar.category.条形码处理": {
+    "message": "Barcode processing"
+  },
+  "sidebar.aimaixSidebar.category.条形码处理.link.generated-index.description": {
+    "message": "Guides and examples: Barcode processing."
+  },
+  "sidebar.aimaixSidebar.category.AI视觉实验": {
+    "message": "Computer vision examples"
+  },
+  "sidebar.aimaixSidebar.category.AI视觉实验.link.generated-index.description": {
+    "message": "Guides and examples: Computer vision examples."
+  },
+  "sidebar.aimaixSidebar.category.人体相关": {
+    "message": "Body detection and tracking"
+  },
+  "sidebar.aimaixSidebar.category.人体相关.link.generated-index.description": {
+    "message": "Guides and examples: Body detection and tracking."
+  },
+  "sidebar.aimaixSidebar.category.人脸相关": {
+    "message": "Face analysis"
+  },
+  "sidebar.aimaixSidebar.category.人脸相关.link.generated-index.description": {
+    "message": "Guides and examples: Face analysis."
+  },
+  "sidebar.aimaixSidebar.category.手部相关": {
+    "message": "Hand tracking and gestures"
+  },
+  "sidebar.aimaixSidebar.category.手部相关.link.generated-index.description": {
+    "message": "Guides and examples: Hand tracking and gestures."
+  },
+  "sidebar.aimaixSidebar.category.车牌相关": {
+    "message": "License plates"
+  },
+  "sidebar.aimaixSidebar.category.车牌相关.link.generated-index.description": {
+    "message": "Guides and examples: License plates."
+  },
+  "sidebar.aimaixSidebar.category.OCR相关": {
+    "message": "Optical character recognition"
+  },
+  "sidebar.aimaixSidebar.category.OCR相关.link.generated-index.description": {
+    "message": "Guides and examples: Optical character recognition."
+  },
+  "sidebar.aimaixSidebar.category.YOLOV8": {
+    "message": "YOLOv8"
+  },
+  "sidebar.aimaixSidebar.category.YOLOV8.link.generated-index.description": {
+    "message": "Guides and examples: YOLOv8."
+  },
+  "sidebar.aimaixSidebar.category.多媒体应用": {
+    "message": "Multimedia applications"
+  },
+  "sidebar.aimaixSidebar.category.多媒体应用.link.generated-index.description": {
+    "message": "Guides and examples: Multimedia applications."
+  },
+  "sidebar.aimaixSidebar.category.常见问题": {
+    "message": "Frequently asked questions"
+  },
+  "sidebar.aimaixSidebar.category.常见问题.link.generated-index.description": {
+    "message": "Guides and examples: Frequently asked questions."
+  },
+  "sidebar.canmvEvbSidebar.category.开发板上手指南": {
+    "message": "Board quick start"
+  },
+  "sidebar.canmvEvbSidebar.category.开发板上手指南.link.generated-index.description": {
+    "message": "Guides and examples: Board quick start."
+  },
+  "sidebar.canmvEvbSidebar.category.基础实验": {
+    "message": "Basic experiments"
+  },
+  "sidebar.canmvEvbSidebar.category.基础实验.link.generated-index.description": {
+    "message": "Guides and examples: Basic experiments."
+  },
+  "sidebar.canmvEvbSidebar.category.摄像头实验": {
+    "message": "Camera examples"
+  },
+  "sidebar.canmvEvbSidebar.category.摄像头实验.link.generated-index.description": {
+    "message": "Guides and examples: Camera examples."
+  },
+  "sidebar.canmvEvbSidebar.category.特征检测": {
+    "message": "Feature detection"
+  },
+  "sidebar.canmvEvbSidebar.category.特征检测.link.generated-index.description": {
+    "message": "Guides and examples: Feature detection."
+  },
+  "sidebar.canmvEvbSidebar.category.颜色处理": {
+    "message": "Color processing"
+  },
+  "sidebar.canmvEvbSidebar.category.颜色处理.link.generated-index.description": {
+    "message": "Guides and examples: Color processing."
+  },
+  "sidebar.canmvEvbSidebar.category.条形码处理": {
+    "message": "Barcode processing"
+  },
+  "sidebar.canmvEvbSidebar.category.条形码处理.link.generated-index.description": {
+    "message": "Guides and examples: Barcode processing."
+  },
+  "sidebar.canmvEvbSidebar.category.AI视觉实验": {
+    "message": "Computer vision examples"
+  },
+  "sidebar.canmvEvbSidebar.category.AI视觉实验.link.generated-index.description": {
+    "message": "Guides and examples: Computer vision examples."
+  },
+  "sidebar.canmvEvbSidebar.category.人体相关": {
+    "message": "Body detection and tracking"
+  },
+  "sidebar.canmvEvbSidebar.category.人体相关.link.generated-index.description": {
+    "message": "Guides and examples: Body detection and tracking."
+  },
+  "sidebar.canmvEvbSidebar.category.人脸相关": {
+    "message": "Face analysis"
+  },
+  "sidebar.canmvEvbSidebar.category.人脸相关.link.generated-index.description": {
+    "message": "Guides and examples: Face analysis."
+  },
+  "sidebar.canmvEvbSidebar.category.手部相关": {
+    "message": "Hand tracking and gestures"
+  },
+  "sidebar.canmvEvbSidebar.category.手部相关.link.generated-index.description": {
+    "message": "Guides and examples: Hand tracking and gestures."
+  },
+  "sidebar.canmvEvbSidebar.category.车牌相关": {
+    "message": "License plates"
+  },
+  "sidebar.canmvEvbSidebar.category.车牌相关.link.generated-index.description": {
+    "message": "Guides and examples: License plates."
+  },
+  "sidebar.canmvEvbSidebar.category.OCR相关": {
+    "message": "Optical character recognition"
+  },
+  "sidebar.canmvEvbSidebar.category.OCR相关.link.generated-index.description": {
+    "message": "Guides and examples: Optical character recognition."
+  },
+  "sidebar.canmvEvbSidebar.category.YOLOV8": {
+    "message": "YOLOv8"
+  },
+  "sidebar.canmvEvbSidebar.category.YOLOV8.link.generated-index.description": {
+    "message": "Guides and examples: YOLOv8."
+  },
+  "sidebar.canmvEvbSidebar.category.多媒体应用": {
+    "message": "Multimedia applications"
+  },
+  "sidebar.canmvEvbSidebar.category.多媒体应用.link.generated-index.description": {
+    "message": "Guides and examples: Multimedia applications."
+  },
+  "sidebar.canmvEvbSidebar.category.网络应用": {
+    "message": "Networking"
+  },
+  "sidebar.canmvEvbSidebar.category.网络应用.link.generated-index.description": {
+    "message": "Guides and examples: Networking."
+  },
+  "sidebar.canmvEvbSidebar.category.常见问题": {
+    "message": "Frequently asked questions"
+  },
+  "sidebar.canmvEvbSidebar.category.常见问题.link.generated-index.description": {
+    "message": "Guides and examples: Frequently asked questions."
+  },
+  "sidebar.canmvEvbSidebar.category.MicroPython参考开发指南": {
+    "message": "MicroPython development reference"
+  },
+  "sidebar.canmvEvbSidebar.category.MicroPython参考开发指南.link.generated-index.description": {
+    "message": "Guides and examples: MicroPython development reference."
+  },
+  "sidebar.canmvEvbSidebar.category.进阶-RTSmart+Linux双系统开发": {
+    "message": "Advanced: RT-Smart and Linux dual-system development"
+  },
+  "sidebar.canmvEvbSidebar.category.进阶-RTSmart+Linux双系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: RT-Smart and Linux dual-system development."
+  },
+  "sidebar.canmvEvbSidebar.category.嵌入式应用开发指南": {
+    "message": "Embedded application development"
+  },
+  "sidebar.canmvEvbSidebar.category.嵌入式应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Embedded application development."
+  },
+  "sidebar.canmvEvbSidebar.category.系统开发指南": {
+    "message": "System development"
+  },
+  "sidebar.canmvEvbSidebar.category.系统开发指南.link.generated-index.description": {
+    "message": "Guides and examples: System development."
+  },
+  "sidebar.canmvEvbSidebar.category.SDK API参考指南": {
+    "message": "SDK API reference"
+  },
+  "sidebar.canmvEvbSidebar.category.SDK API参考指南.link.generated-index.description": {
+    "message": "Guides and examples: SDK API reference."
+  },
+  "sidebar.canmvEvbSidebar.category.进阶-系统级AI应用开发指南": {
+    "message": "Advanced: System-level AI application development"
+  },
+  "sidebar.canmvEvbSidebar.category.进阶-系统级AI应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: System-level AI application development."
+  },
+  "sidebar.canmvEvbSidebar.category.进阶-Linux单系统开发": {
+    "message": "Advanced: Linux development"
+  },
+  "sidebar.canmvEvbSidebar.category.进阶-Linux单系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: Linux development."
+  },
+  "sidebar.canmvEvbSidebar.category.进阶 LPDDR3 2GB 核心板 系统开发": {
+    "message": "Advanced: LPDDR3 2GB Core Module System Development"
+  },
+  "sidebar._sharedSidebar.category.开发板上手指南": {
+    "message": "Board quick start"
+  },
+  "sidebar._sharedSidebar.category.开发板上手指南.link.generated-index.description": {
+    "message": "Guides and examples: Board quick start."
+  },
+  "sidebar._sharedSidebar.category.基础实验": {
+    "message": "Basic experiments"
+  },
+  "sidebar._sharedSidebar.category.基础实验.link.generated-index.description": {
+    "message": "Guides and examples: Basic experiments."
+  },
+  "sidebar._sharedSidebar.category.摄像头实验": {
+    "message": "Camera examples"
+  },
+  "sidebar._sharedSidebar.category.摄像头实验.link.generated-index.description": {
+    "message": "Guides and examples: Camera examples."
+  },
+  "sidebar._sharedSidebar.category.特征检测": {
+    "message": "Feature detection"
+  },
+  "sidebar._sharedSidebar.category.特征检测.link.generated-index.description": {
+    "message": "Guides and examples: Feature detection."
+  },
+  "sidebar._sharedSidebar.category.颜色处理": {
+    "message": "Color processing"
+  },
+  "sidebar._sharedSidebar.category.颜色处理.link.generated-index.description": {
+    "message": "Guides and examples: Color processing."
+  },
+  "sidebar._sharedSidebar.category.条形码处理": {
+    "message": "Barcode processing"
+  },
+  "sidebar._sharedSidebar.category.条形码处理.link.generated-index.description": {
+    "message": "Guides and examples: Barcode processing."
+  },
+  "sidebar._sharedSidebar.category.AI视觉实验": {
+    "message": "Computer vision examples"
+  },
+  "sidebar._sharedSidebar.category.AI视觉实验.link.generated-index.description": {
+    "message": "Guides and examples: Computer vision examples."
+  },
+  "sidebar._sharedSidebar.category.人体相关": {
+    "message": "Body detection and tracking"
+  },
+  "sidebar._sharedSidebar.category.人体相关.link.generated-index.description": {
+    "message": "Guides and examples: Body detection and tracking."
+  },
+  "sidebar._sharedSidebar.category.人脸相关": {
+    "message": "Face analysis"
+  },
+  "sidebar._sharedSidebar.category.人脸相关.link.generated-index.description": {
+    "message": "Guides and examples: Face analysis."
+  },
+  "sidebar._sharedSidebar.category.手部相关": {
+    "message": "Hand tracking and gestures"
+  },
+  "sidebar._sharedSidebar.category.手部相关.link.generated-index.description": {
+    "message": "Guides and examples: Hand tracking and gestures."
+  },
+  "sidebar._sharedSidebar.category.车牌相关": {
+    "message": "License plates"
+  },
+  "sidebar._sharedSidebar.category.车牌相关.link.generated-index.description": {
+    "message": "Guides and examples: License plates."
+  },
+  "sidebar._sharedSidebar.category.OCR相关": {
+    "message": "Optical character recognition"
+  },
+  "sidebar._sharedSidebar.category.OCR相关.link.generated-index.description": {
+    "message": "Guides and examples: Optical character recognition."
+  },
+  "sidebar._sharedSidebar.category.YOLOV8": {
+    "message": "YOLOv8"
+  },
+  "sidebar._sharedSidebar.category.YOLOV8.link.generated-index.description": {
+    "message": "Guides and examples: YOLOv8."
+  },
+  "sidebar._sharedSidebar.category.多媒体应用": {
+    "message": "Multimedia applications"
+  },
+  "sidebar._sharedSidebar.category.多媒体应用.link.generated-index.description": {
+    "message": "Guides and examples: Multimedia applications."
+  },
+  "sidebar._sharedSidebar.category.网络应用": {
+    "message": "Networking"
+  },
+  "sidebar._sharedSidebar.category.网络应用.link.generated-index.description": {
+    "message": "Guides and examples: Networking."
+  },
+  "sidebar._sharedSidebar.category.常见问题": {
+    "message": "Frequently asked questions"
+  },
+  "sidebar._sharedSidebar.category.常见问题.link.generated-index.description": {
+    "message": "Guides and examples: Frequently asked questions."
+  },
+  "sidebar._sharedSidebar.category.MicroPython参考开发指南": {
+    "message": "MicroPython development reference"
+  },
+  "sidebar._sharedSidebar.category.MicroPython参考开发指南.link.generated-index.description": {
+    "message": "Guides and examples: MicroPython development reference."
+  },
+  "sidebar._sharedSidebar.category.进阶-RTSmart+Linux双系统开发": {
+    "message": "Advanced: RT-Smart and Linux dual-system development"
+  },
+  "sidebar._sharedSidebar.category.进阶-RTSmart+Linux双系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: RT-Smart and Linux dual-system development."
+  },
+  "sidebar._sharedSidebar.category.嵌入式应用开发指南": {
+    "message": "Embedded application development"
+  },
+  "sidebar._sharedSidebar.category.嵌入式应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Embedded application development."
+  },
+  "sidebar._sharedSidebar.category.系统开发指南": {
+    "message": "System development"
+  },
+  "sidebar._sharedSidebar.category.系统开发指南.link.generated-index.description": {
+    "message": "Guides and examples: System development."
+  },
+  "sidebar._sharedSidebar.category.SDK API参考指南": {
+    "message": "SDK API reference"
+  },
+  "sidebar._sharedSidebar.category.SDK API参考指南.link.generated-index.description": {
+    "message": "Guides and examples: SDK API reference."
+  },
+  "sidebar._sharedSidebar.category.进阶-系统级AI应用开发指南": {
+    "message": "Advanced: System-level AI application development"
+  },
+  "sidebar._sharedSidebar.category.进阶-系统级AI应用开发指南.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: System-level AI application development."
+  },
+  "sidebar._sharedSidebar.category.进阶-Linux单系统开发": {
+    "message": "Advanced: Linux development"
+  },
+  "sidebar._sharedSidebar.category.进阶-Linux单系统开发.link.generated-index.description": {
+    "message": "Guides and examples: Advanced: Linux development."
+  },
+  "sidebar._sharedSidebar.category.进阶 LPDDR3 2GB 核心板 系统开发": {
+    "message": "Advanced: LPDDR3 2GB Core Module System Development"
+  }
+}

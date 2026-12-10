@@ -7,8 +7,10 @@ sidebar_position: 1
 >
 > - 如果您是小白，建议您直接使用 02_开发工具/【Vmware】搭建好Linux环境的Ubuntu20.04 目录下Ubuntu_20.04.4_VM.zip ，该压缩包为Vmware虚拟机镜像。
 > - 如果您是企业工程师，该文档可作为参考，建议您直接获取芯片原厂SDK源码：
->   - git clone git@github.com:kendryte/k230_linux_sdk.git
+>   - 官方源码可从 [GitHub](https://github.com/kendryte/k230_linux_sdk) 或 [Gitee](https://gitee.com/kendryte/k230_linux_sdk) 拉取。
 >   - 使用k230_canmv_dongshanpi_defconfig配置文件，重新适配开发板。
+>
+> 使用 LPDDR3 2GB 核心板时，请先按[Linux 单系统的 U-Boot 配置步骤](../lpddr3-2gb/linux.md)选用 2GB DDR 初始化参数，再生成系统镜像。
 
 ​	本章节主要以我们提供的Linux SDK为例，由于芯片原厂SDK源码可能会更新，具体可查看源码的readme,本文主要以我们提供的SDK和环境为主，如果向自己搭建环境，请参考原厂SDK源码的readme。
 

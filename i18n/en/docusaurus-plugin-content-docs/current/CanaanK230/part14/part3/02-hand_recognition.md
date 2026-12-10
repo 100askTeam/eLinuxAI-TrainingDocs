@@ -1,0 +1,298 @@
+---
+sidebar_position: 2
+exclude_boards: [AIMaix,CanMV_V3]
+---
+# Gesture detection
+
+## 1. Learning objective {#1学习目的}
+
+Learn to gesture detection of the camera image.
+
+## 2. Example code {#2示例代码}
+
+```
+'''
+本程序遵循GPL V3协议, 请遵循协议
+实验平台： DshanPI CanMV
+开发板文档站点	: https://eai.100ask.net/
+百问网学习平台   : https://www.100ask.net
+百问网官方B站    : https://space.bilibili.com/275908810
+百问网官方淘宝   : https://100ask.taobao.com
+'''
+from libs.PipeLine import PipeLine, ScopedTiming
+from libs.AIBase import AIBase
+from libs.AI2D import Ai2d
+import os
+import ujson
+from media.media import *
+from time import *
+import nncase_runtime as nn
+import ulab.numpy as np
+import time
+import image
+import aicube
+import random
+import gc
+import sys
+
+# Customize Palm Detection Task Classes
+class HandDetApp(AIBase):
+    def __init__(self,kmodel_path,model_input_size,anchors,confidence_threshold=0.2,nms_threshold=0.5,nms_option=False, strides=[8,16,32],rgb888p_size=[1920,1080],display_size=[1920,1080],debug_mode=0):
+        super().__init__(kmodel_path,model_input_size,rgb888p_size,debug_mode)
+        # kmodel path
+        self.kmodel_path=kmodel_path
+        # Detection model input resolution
+        self.model_input_size=model_input_size
+        # Confidence threshold
+        self.confidence_threshold=confidence_threshold
+        # nms threshold
+        self.nms_threshold=nms_threshold
+        # Anchor box, target detection tasks
+        self.anchors=anchors
+        # Sample multipliers under features
+        self.strides = strides
+        # NMS option, if True to interclass NMS, if False to inclass NMS
+        self.nms_option = nms_option
+        # sensor gives AI image resolution, 16-byte wide alignment
+        self.rgb888p_size=[ALIGN_UP(rgb888p_size[0],16),rgb888p_size[1]]
+        # Video output VO resolution, 16-byte wide alignment
+        self.display_size=[ALIGN_UP(display_size[0],16),display_size[1]]
+        # debug mode
+        self.debug_mode=debug_mode
+        # Ai2d instances for preprocessing
+        self.ai2d=Ai2d(debug_mode)
+        # Set the format and data type of ai2d input and output
+        self.ai2d.set_ai2d_dtype(nn.ai2d_format.NCHW_FMT,nn.ai2d_format.NCHW_FMT,np.uint8, np.uint8)
+
+    # Configure pre-processing operations, use the pad and reze, Ai2d for crop/shift/pad/resize/affine. The specific code is open/ sdcard/app/libs/AI2D.py
+    def config_preprocess(self,input_image_size=None):
+        with ScopedTiming("set preprocess config",self.debug_mode > 0):
+            # Initializing ai2d preprocessing configuration, default sensor to AI size, can be modified by setting input_image_size
+            ai2d_input_size = input_image_size if input_image_size else self.rgb888p_size
+            # Calculate the padding parameter and apply the pad operation to ensure that the input image size matches the model input size
+            top, bottom, left, right = self.get_padding_param()
+            self.ai2d.pad([0, 0, 0, 0, top, bottom, left, right], 0, [114, 114, 114])
+            # Resize operation using bilinear insertion to adjust image size to fit model input requirements
+            self.ai2d.resize(nn.interp_method.tf_bilinear, nn.interp_mode.half_pixel)
+            # Build a preprocessing process with parameters for the preprocessing input tensor shape and the preprocessing output tensor shape
+            self.ai2d.build([1,3,ai2d_input_size[1],ai2d_input_size[0]],[1,3,self.model_input_size[1],self.model_input_size[0]])
+
+    # Customize the postprocessing of the current task to process the model output, here using the anchorbasedet_post_process interface of the aicube library
+    def postprocess(self,results):
+        with ScopedTiming("postprocess",self.debug_mode > 0):
+            dets = aicube.anchorbasedet_post_process(results[0], results[1], results[2], self.model_input_size, self.rgb888p_size, self.strides,1, self.confidence_threshold, self.nms_threshold, self.anchors, self.nms_option)
+            # Return to Palm Test Results
+            return dets
+
+    # Calculates the padding parameter to ensure that the input image size matches the model input size
+    def get_padding_param(self):
+        # Calculating the proportion factor based on target width and height
+        dst_w = self.model_input_size[0]
+        dst_h = self.model_input_size[1]
+        input_width = self.rgb888p_size[0]
+        input_high = self.rgb888p_size[1]
+        ratio_w = dst_w / input_width
+        ratio_h = dst_h / input_high
+        # Select smaller scale factors to ensure image content integrity
+        if ratio_w < ratio_h:
+            ratio = ratio_w
+        else:
+            ratio = ratio_h
+        # Calculate new width and height
+        new_w = int(ratio * input_width)
+        new_h = int(ratio * input_high)
+        # Calculate the difference between width and height and determine the position of padding
+        dw = (dst_w - new_w) / 2
+        dh = (dst_h - new_h) / 2
+        top = int(round(dh - 0.1))
+        bottom = int(round(dh + 0.1))
+        left = int(round(dw - 0.1))
+        right = int(round(dw + 0.1))
+        return top, bottom, left, right
+
+# Custom gesture recognition task class
+class HandRecognitionApp(AIBase):
+    def __init__(self,kmodel_path,model_input_size,labels,rgb888p_size=[1920,1080],display_size=[1920,1080],debug_mode=0):
+        super().__init__(kmodel_path,model_input_size,rgb888p_size,debug_mode)
+        # kmodel path
+        self.kmodel_path=kmodel_path
+        # Detection model input resolution
+        self.model_input_size=model_input_size
+        self.labels=labels
+        # sensor gives AI image resolution, 16-byte wide alignment
+        self.rgb888p_size=[ALIGN_UP(rgb888p_size[0],16),rgb888p_size[1]]
+        # Video output VO resolution, 16-byte wide alignment
+        self.display_size=[ALIGN_UP(display_size[0],16),display_size[1]]
+        self.crop_params=[]
+        # debug mode
+        self.debug_mode=debug_mode
+        # Ai2d instances for preprocessing
+        self.ai2d=Ai2d(debug_mode)
+        # Set the format and data type of ai2d input and output
+        self.ai2d.set_ai2d_dtype(nn.ai2d_format.NCHW_FMT,nn.ai2d_format.NCHW_FMT,np.uint8, np.uint8)
+
+    # Configure pre-processing operations, use Ai2d to support crop/shift/pad/resize/affine with prop and resize, for specific codes to open/ sdcard/app/libs/AI2D.py
+    def config_preprocess(self,det,input_image_size=None):
+        with ScopedTiming("set preprocess config",self.debug_mode > 0):
+            ai2d_input_size=input_image_size if input_image_size else self.rgb888p_size
+            self.crop_params = self.get_crop_param(det)
+            self.ai2d.crop(self.crop_params[0],self.crop_params[1],self.crop_params[2],self.crop_params[3])
+            self.ai2d.resize(nn.interp_method.tf_bilinear, nn.interp_mode.half_pixel)
+            self.ai2d.build([1,3,ai2d_input_size[1],ai2d_input_size[0]],[1,3,self.model_input_size[1],self.model_input_size[0]])
+
+    # The result is an array of the model output.
+    def postprocess(self,results):
+        with ScopedTiming("postprocess",self.debug_mode > 0):
+            result=results[0].reshape(results[0].shape[0]*results[0].shape[1])
+            x_softmax = self.softmax(result)
+            idx = np.argmax(x_softmax)
+            text = " " + self.labels[idx] + ": " + str(round(x_softmax[idx],2))
+            return text
+
+    # Calculating the crop parameter
+    def get_crop_param(self,det_box):
+        x1, y1, x2, y2 = det_box[2],det_box[3],det_box[4],det_box[5]
+        w,h= int(x2 - x1),int(y2 - y1)
+        w_det = int(float(x2 - x1) * self.display_size[0] // self.rgb888p_size[0])
+        h_det = int(float(y2 - y1) * self.display_size[1] // self.rgb888p_size[1])
+        x_det = int(x1*self.display_size[0] // self.rgb888p_size[0])
+        y_det = int(y1*self.display_size[1] // self.rgb888p_size[1])
+        length = max(w, h)/2
+        cx = (x1+x2)/2
+        cy = (y1+y2)/2
+        ratio_num = 1.26*length
+        x1_kp = int(max(0,cx-ratio_num))
+        y1_kp = int(max(0,cy-ratio_num))
+        x2_kp = int(min(self.rgb888p_size[0]-1, cx+ratio_num))
+        y2_kp = int(min(self.rgb888p_size[1]-1, cy+ratio_num))
+        w_kp = int(x2_kp - x1_kp + 1)
+        h_kp = int(y2_kp - y1_kp + 1)
+        return [x1_kp, y1_kp, w_kp, h_kp]
+
+    # Softmax implementation
+    def softmax(self,x):
+        x -= np.max(x)
+        x = np.exp(x) / np.sum(np.exp(x))
+        return x
+
+class HandRecognition:
+    def __init__(self,hand_det_kmodel,hand_kp_kmodel,det_input_size,kp_input_size,labels,anchors,confidence_threshold=0.25,nms_threshold=0.3,nms_option=False,strides=[8,16,32],rgb888p_size=[1280,720],display_size=[1920,1080],debug_mode=0):
+        # Palm detection model path
+        self.hand_det_kmodel=hand_det_kmodel
+        # Palm key point model path
+        self.hand_kp_kmodel=hand_kp_kmodel
+        # Palm detection model input resolution
+        self.det_input_size=det_input_size
+        # Palm key point model input resolution
+        self.kp_input_size=kp_input_size
+        self.labels=labels
+        # anchors
+        self.anchors=anchors
+        # Confidence threshold
+        self.confidence_threshold=confidence_threshold
+        # nms threshold
+        self.nms_threshold=nms_threshold
+        # nms options
+        self.nms_option=nms_option
+        # Feature chart for the output of the lower sampling multiplier
+        self.strides=strides
+        # sensor gives AI image resolution, 16-byte wide alignment
+        self.rgb888p_size=[ALIGN_UP(rgb888p_size[0],16),rgb888p_size[1]]
+        # Video output VO resolution, 16-byte wide alignment
+        self.display_size=[ALIGN_UP(display_size[0],16),display_size[1]]
+        # debug_mode
+        self.debug_mode=debug_mode
+        self.hand_det=HandDetApp(self.hand_det_kmodel,model_input_size=self.det_input_size,anchors=self.anchors,confidence_threshold=self.confidence_threshold,nms_threshold=self.nms_threshold,nms_option=self.nms_option,strides=self.strides,rgb888p_size=self.rgb888p_size,display_size=self.display_size,debug_mode=0)
+        self.hand_rec=HandRecognitionApp(self.hand_kp_kmodel,model_input_size=self.kp_input_size,labels=self.labels,rgb888p_size=self.rgb888p_size,display_size=self.display_size)
+        self.hand_det.config_preprocess()
+
+    # Run function
+    def run(self,input_np):
+        # Perform palm detection
+        det_boxes=self.hand_det.run(input_np)
+        hand_rec_res=[]
+        hand_det_res=[]
+        for det_box in det_boxes:
+            # Perform gesture recognition on each detected palm
+            x1, y1, x2, y2 = det_box[2],det_box[3],det_box[4],det_box[5]
+            w,h= int(x2 - x1),int(y2 - y1)
+            if (h<(0.1*self.rgb888p_size[1])):
+                continue
+            if (w<(0.25*self.rgb888p_size[0]) and ((x1<(0.03*self.rgb888p_size[0])) or (x2>(0.97*self.rgb888p_size[0])))):
+                continue
+            if (w<(0.15*self.rgb888p_size[0]) and ((x1<(0.01*self.rgb888p_size[0])) or (x2>(0.99*self.rgb888p_size[0])))):
+                continue
+            self.hand_rec.config_preprocess(det_box)
+            text=self.hand_rec.run(input_np)
+            hand_det_res.append(det_box)
+            hand_rec_res.append(text)
+        return hand_det_res,hand_rec_res
+
+    # Map effects, map identification results and test boxes
+    def draw_result(self,pl,hand_det_res,hand_rec_res):
+        pl.osd_img.clear()
+        if hand_det_res:
+            for k in range(len(hand_det_res)):
+                det_box=hand_det_res[k]
+                x1, y1, x2, y2 = det_box[2],det_box[3],det_box[4],det_box[5]
+                w,h= int(x2 - x1),int(y2 - y1)
+                w_det = int(float(x2 - x1) * self.display_size[0] // self.rgb888p_size[0])
+                h_det = int(float(y2 - y1) * self.display_size[1] // self.rgb888p_size[1])
+                x_det = int(x1*self.display_size[0] // self.rgb888p_size[0])
+                y_det = int(y1*self.display_size[1] // self.rgb888p_size[1])
+                pl.osd_img.draw_rectangle(x_det, y_det, w_det, h_det, color=(255, 0, 255, 0), thickness = 2)
+                pl.osd_img.draw_string_advanced( x_det, y_det-50, 32,hand_rec_res[k], color=(255,0, 255, 0))
+
+
+if __name__=="__main__":
+    # Display mode, default is "hdmi", optional "hdmi" and "lcd"
+    display_mode="lcd"
+    # k230 remains unchanged, k230d can be adjusted to [640,360]
+    rgb888p_size = [1920, 1080]
+
+    if display_mode=="hdmi":
+        display_size=[1920,1080]
+    else:
+        display_size=[800,480]
+    # Palm detection model path
+    hand_det_kmodel_path="/sdcard/examples/kmodel/hand_det.kmodel"
+    # Gesture Recognition Model Path
+    hand_rec_kmodel_path="/sdcard/examples/kmodel/hand_reco.kmodel"
+    # Other parameters
+    anchors_path="/sdcard/examples/utils/prior_data_320.bin"
+    hand_det_input_size=[512,512]
+    hand_rec_input_size=[224,224]
+    confidence_threshold=0.2
+    nms_threshold=0.5
+    labels=["gun","other","yeah","five"]
+    anchors = [26,27, 53,52, 75,71, 80,99, 106,82, 99,134, 140,113, 161,172, 245,276]
+
+    # Initializing PipeLine, focusing only on the image resolution transmitted to AI, displayed resolution
+    pl=PipeLine(rgb888p_size=rgb888p_size,display_size=display_size,display_mode=display_mode)
+    pl.create()
+    hr=HandRecognition(hand_det_kmodel_path,hand_rec_kmodel_path,det_input_size=hand_det_input_size,kp_input_size=hand_rec_input_size,labels=labels,anchors=anchors,confidence_threshold=confidence_threshold,nms_threshold=nms_threshold,nms_option=False,strides=[8,16,32],rgb888p_size=rgb888p_size,display_size=display_size)
+    try:
+        while True:
+            os.exitpoint()
+            with ScopedTiming("total",1):
+                img=pl.get_frame()                              # Get current frame
+                hand_det_res,hand_rec_res=hr.run(img)           # Inference of the current frame
+                hr.draw_result(pl,hand_det_res,hand_rec_res)    # Drawing the inference Results
+                pl.show_image()                                 # Displaying the inference Results
+                gc.collect()
+    except Exception as e:
+        sys.print_exception(e)
+    finally:
+        hr.hand_det.deinit()
+        hr.hand_rec.deinit()
+        pl.destroy()
+
+
+```
+
+## 3. Expected results {#3实验结果}
+
+![image-20250423180320575](../../../../../../../docs/CanaanK230/part14/part3/${images}/image-20250423180320575.png)
+
+Run the code to see the detected gestures.
+![image-20250423180447820](../../../../../../../docs/CanaanK230/part14/part3/${images}/image-20250423180447820.png)

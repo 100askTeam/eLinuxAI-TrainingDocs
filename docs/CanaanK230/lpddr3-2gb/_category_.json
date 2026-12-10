@@ -1,0 +1,13 @@
+{
+  "label": "进阶 LPDDR3 2GB 核心板 系统开发",
+  "position": 99,
+  "customProps": {
+    "exclude_boards": [
+      "AIMaix"
+    ]
+  },
+  "link": {
+    "type": "doc",
+    "id": "CanaanK230/lpddr3-2gb/index"
+  }
+}

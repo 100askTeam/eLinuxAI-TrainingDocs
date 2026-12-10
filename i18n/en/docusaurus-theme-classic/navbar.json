@@ -1,0 +1,7 @@
+{
+  "title": {"message": "eLinux AI Development"},
+  "item.label.嵌入式AI基础": {"message": "Embedded AI Fundamentals"},
+  "item.label.嘉楠K230开发": {"message": "Kendryte K230"},
+  "item.label.K230全栈开发手册": {"message": "K230 Full-Stack Handbook"},
+  "item.label.嘉楠K510开发": {"message": "Kendryte K510"}
+}
