@@ -2,7 +2,7 @@
 title: "CanMV / RT-Smart: Select the LPDDR3 2GB configuration"
 sidebar_label: CanMV / RT-Smart
 sidebar_position: 1
-exclude_boards: [AIMaix]
+exclude_boards: [AIMaix, CanMV_EVB]
 ---
 
 This procedure applies to LPDDR3 2GB modules that use the `k230_canmv_dongshanpi` U-Boot board code. Run the commands on the Linux build host.

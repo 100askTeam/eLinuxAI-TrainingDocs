@@ -2,7 +2,7 @@
 title: Linux 单系统：下载并应用 LPDDR3 2GB 适配补丁
 sidebar_label: Linux 单系统
 sidebar_position: 2
-exclude_boards: [AIMaix]
+exclude_boards: [AIMaix, CanMV_EVB]
 ---
 
 适用于使用东山派 `k230_canmv_dongshanpi` 板级代码的 LPDDR3 1866 2GB 核心板。补丁基于 Linux SDK `fc6cc21`（U-Boot 2022.10）。第 1～3 步在 Linux 编译机的同一终端执行。

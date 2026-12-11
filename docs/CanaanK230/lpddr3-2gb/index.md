@@ -1,7 +1,7 @@
 ---
 title: 进阶 LPDDR3 2GB 核心板 系统开发
 slug: /CanaanK230/LPDDR3-2GB-CoreBoard-Uboot
-exclude_boards: [AIMaix]
+exclude_boards: [AIMaix, CanMV_EVB]
 ---
 
 本核心板与 CanMV V2 仅 DDR 配置不同。请使用本页的 LPDDR3 2GB 镜像，其他硬件资料、上手指南和开发示例均可参考 [CanMV V2 开发资料](../../CanaanK230-Boards/CanMV_V2/index.md)。

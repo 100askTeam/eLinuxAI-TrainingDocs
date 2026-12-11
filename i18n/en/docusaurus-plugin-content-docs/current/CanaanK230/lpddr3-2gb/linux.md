@@ -2,7 +2,7 @@
 title: "Linux: Apply the LPDDR3 2GB patch"
 sidebar_label: "Linux"
 sidebar_position: 2
-exclude_boards: [AIMaix]
+exclude_boards: [AIMaix, CanMV_EVB]
 ---
 
 Use this patch for LPDDR3 1866 2GB core modules with the `k230_canmv_dongshanpi` U-Boot board code. It was prepared against Linux SDK revision `fc6cc21` (U-Boot 2022.10). Run steps 1–3 in the same shell on the Linux build host.

@@ -3,7 +3,8 @@
   "position": 99,
   "customProps": {
     "exclude_boards": [
-      "AIMaix"
+      "AIMaix",
+      "CanMV_EVB"
     ]
   },
   "link": {

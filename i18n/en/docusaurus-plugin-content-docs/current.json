@@ -659,9 +659,6 @@
   "sidebar.canmvEvbSidebar.category.进阶-Linux单系统开发.link.generated-index.description": {
     "message": "Guides and examples: Advanced: Linux development."
   },
-  "sidebar.canmvEvbSidebar.category.进阶 LPDDR3 2GB 核心板 系统开发": {
-    "message": "Advanced: LPDDR3 2GB Core Module System Development"
-  },
   "sidebar._sharedSidebar.category.开发板上手指南": {
     "message": "Board quick start"
   },

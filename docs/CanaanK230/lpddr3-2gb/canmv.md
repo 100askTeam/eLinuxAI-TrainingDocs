@@ -2,7 +2,7 @@
 title: CanMV / RT-Smart：切换 LPDDR3 2GB 配置
 sidebar_label: CanMV / RT-Smart
 sidebar_position: 1
-exclude_boards: [AIMaix]
+exclude_boards: [AIMaix, CanMV_EVB]
 ---
 
 本教程适用于使用 `k230_canmv_dongshanpi` 板级代码的 LPDDR3 2GB 核心板。以下命令在 Linux 编译机上执行。

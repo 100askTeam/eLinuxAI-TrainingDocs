@@ -1,7 +1,7 @@
 ---
 title: "Advanced: LPDDR3 2GB Core Module System Development"
 slug: /CanaanK230/LPDDR3-2GB-CoreBoard-Uboot
-exclude_boards: [AIMaix]
+exclude_boards: [AIMaix, CanMV_EVB]
 ---
 
 The DDR configuration is the only difference between this module and the CanMV V2. Use the LPDDR3 2GB image below. For hardware information, setup instructions, and examples, see the [CanMV V2 documentation](../../CanaanK230-Boards/CanMV_V2/index.md).
